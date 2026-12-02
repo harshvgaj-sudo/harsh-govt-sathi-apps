@@ -1,0 +1,113 @@
+{
+  "document_title": "गाव नमुना ७ आणि १२ (Village Forms VII & XII - 7/12 Satbara Extract)",
+  "state": "Maharashtra (महाराष्ट्र)",
+  "governing_authority": "महसूल व वन विभाग (Revenue and Forest Department / Mahabhumi)",
+  "form_structure": {
+    "upper_header": {
+      "fields": [
+        "गाव (Village)",
+        "तालुका (Taluka)",
+        "जिल्हा (District)",
+        "भूमापन क्रमांक / गट क्रमांक (Survey / Gat Number)",
+        "भूमापन क्रमांकाचा उपविभाग / हिस्सा क्रमांक (Sub-division / Hissa No.)"
+      ]
+    },
+    "village_form_7_adhikar_abhilekh": {
+      "marathi_title": "गाव नमुना सात - अधिकार अभिलेख पत्रक",
+      "columns": [
+        {
+          "col_index": 1,
+          "name": "भूमापन क्रमांक व उपविभाग",
+          "english_name": "Survey No. & Sub-division",
+          "excel_type": "string"
+        },
+        {
+          "col_index": 2,
+          "name": "भोगवटादार वर्ग",
+          "english_name": "Tenure Class",
+          "valid_values": [
+            "भोगवटादार वर्ग - १ (Occupant Class 1)",
+            "भोगवटादार वर्ग - २ (Occupant Class 2)",
+            "शासकीय पट्टेदार (Government Leaseholder)"
+          ]
+        },
+        {
+          "col_index": 3,
+          "name": "खाते क्रमांक",
+          "english_name": "Khata Account Number",
+          "excel_type": "integer"
+        },
+        {
+          "col_index": 4,
+          "name": "खातेदाराचे नाव व सहखातेदार",
+          "english_name": "Account Holder & Co-sharers Names",
+          "excel_type": "string"
+        },
+        {
+          "col_index": 5,
+          "name": "क्षेत्र (हेक्टर - आर - चौरस मीटर)",
+          "english_name": "Area (Hectare - Are - Sq. Meters)",
+          "sub_divisions": [
+            "लागवडीयोग्य क्षेत्र (Cultivable Area)",
+            "पोटखराबा - वर्ग अ (Uncultivable Class A)",
+            "पोटखराबा - वर्ग ब (Uncultivable Class B)",
+            "एकूण क्षेत्र (Total Area)"
+          ]
+        },
+        {
+          "col_index": 6,
+          "name": "आकारणी किंवा जुडी",
+          "english_name": "Land Assessment / Revenue Tax",
+          "excel_type": "currency_inr"
+        },
+        {
+          "col_index": 7,
+          "name": "इतर हक्क व बोजा",
+          "english_name": "Other Rights, Encumbrances & Bank Loans",
+          "excel_type": "string"
+        }
+      ]
+    },
+    "village_form_12_pik_pahani": {
+      "marathi_title": "गाव नमुना बारा - पिकांची नोंदवही (पीक पाहणी)",
+      "columns": [
+        {
+          "col_index": 1,
+          "name": "वर्ष",
+          "english_name": "Crop Year"
+        },
+        {
+          "col_index": 2,
+          "name": "हंगाम",
+          "english_name": "Season",
+          "valid_values": ["खरीप", "रब्बी", "उन्हाळी", "संपूर्ण वर्ष"]
+        },
+        {
+          "col_index": 3,
+          "name": "पिकाचे नाव",
+          "english_name": "Crop Name"
+        },
+        {
+          "col_index": 4,
+          "name": "जलसिंचित क्षेत्र (हे.-आर)",
+          "english_name": "Irrigated Area"
+        },
+        {
+          "col_index": 5,
+          "name": "अजलसिंचित क्षेत्र (हे.-आर)",
+          "english_name": "Unirrigated Area"
+        },
+        {
+          "col_index": 6,
+          "name": "पाणी पुरवठ्याचे साधन",
+          "english_name": "Water Source",
+          "valid_values": ["विहीर", "कूपनलिका", "नहर / कालवा", "शेततळे", "पाऊस"]
+        }
+      ]
+    },
+    "mutation_notes_ferfar": {
+      "marathi_title": "फेरफार नोंदी (Mutation Circle Entries)",
+      "description": "Numbers printed inside circles or brackets (e.g. (१२३४) or ○५६७८) that signify historical land mutations and ownership transfers recorded in Village Form VI (गाव नमुना ६)."
+    }
+  }
+}

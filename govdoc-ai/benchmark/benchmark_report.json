@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-11-11T14:00:29",
+  "environment": {
+    "os": "win32",
+    "python_version": "3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]",
+    "paddle_version": "3.3.1",
+    "paddleocr_version": "3.7.0",
+    "device_configured": "cpu",
+    "cpu_count_logical": 16,
+    "cpu_count_physical": 8,
+    "total_system_ram_mb": 7365.03125,
+    "available_system_ram_mb": 522.46484375
+  },
+  "models_audit": {
+    "configured_detector": "PP-OCRv6_medium_det",
+    "configured_recognizer": "devanagari_PP-OCRv5_mobile_rec",
+    "configured_orientation": "PP-LCNet_x1_0_textline_ori",
+    "table_structure_model_present": false,
+    "table_structure_note": "No dedicated table structure recognition model (e.g. SLANet / PP-Structure) configured in this baseline. Testing text detection & recognition coordinates only."
+  },
+  "pages": {
+    "page_1": {
+      "input_image": "C:\\Users\\harsh\\.gemini\\antigravity\\scratch\\govdoc-ai\\benchmark\\page_1.png",
+      "inference_time_seconds": 4.782738199999585,
+      "mem_before_infer_mb": 955.015625,
+      "mem_after_infer_mb": 1074.8671875,
+      "delta_infer_mb": 119.8515625,
+      "total_lines_detected": 37,
+      "average_confidence": 0.7577810255256859,
+      "raw_json_saved_to": "C:\\Users\\harsh\\.gemini\\antigravity\\scratch\\govdoc-ai\\benchmark\\raw_page_1.json"
+    },
+    "page_4": {
+      "input_image": "C:\\Users\\harsh\\.gemini\\antigravity\\scratch\\govdoc-ai\\benchmark\\page_4.png",
+      "inference_time_seconds": 2.499478800000361,
+      "mem_before_infer_mb": 1075.8125,
+      "mem_after_infer_mb": 497.9453125,
+      "delta_infer_mb": -577.8671875,
+      "total_lines_detected": 151,
+      "average_confidence": 0.5990955701332219,
+      "raw_json_saved_to": "C:\\Users\\harsh\\.gemini\\antigravity\\scratch\\govdoc-ai\\benchmark\\raw_page_4.json"
+    }
+  },
+  "init_metrics": {
+    "init_time_seconds": 2.045883100001447,
+    "mem_before_init_mb": 581.8125,
+    "mem_after_init_mb": 955.015625,
+    "delta_init_mb": 373.203125
+  }
+}

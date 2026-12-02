@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GovDocs Studio</title>
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --border: #cbd5e1;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #334155;
+            --primary-hover: #1e293b;
+            --error: #ef4444;
+            --success: #10b981;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.5;
+            display: flex;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        @media (min-width: 768px) {
+            body { flex-direction: row; }
+        }
+
+        /* Sidebar Navigation */
+        nav {
+            background-color: var(--surface);
+            border-right: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+        }
+        
+        @media (min-width: 768px) {
+            nav { width: 300px; border-bottom: none; }
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: transparent;
+            border: 1px solid transparent;
+            padding: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-align: left;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--bg);
+            color: var(--text-main);
+        }
+
+        .nav-btn.active {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .nav-btn svg { width: 28px; height: 28px; fill: currentColor; }
+
+        /* Main Content Area */
+        main {
+            flex: 1;
+            padding: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .tool-section {
+            display: none;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        .tool-section.active { display: block; }
+
+        h1 { font-size: 28px; font-weight: 600; margin-bottom: 32px; color: var(--text-main); }
+        h2 { font-size: 22px; font-weight: 600; margin-bottom: 24px; }
+        
+        /* Forms & Inputs */
+        .form-group { margin-bottom: 24px; }
+        label { display: block; font-weight: 500; margin-bottom: 10px; font-size: 16px; }
+        
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 16px;
+            font-size: 18px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background-color: var(--bg);
+            color: var(--text-main);
+            transition: border-color 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(51, 65, 85, 0.1);
+        }
+
+        textarea { resize: vertical; min-height: 150px; }
+
+        input[type="file"] {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            background: var(--bg);
+            font-size: 16px;
+        }
+
+        button.btn-primary {
+            background-color: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 18px 32px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            transition: background-color 0.2s;
+        }
+
+        button.btn-primary:hover { background-color: var(--primary-hover); }
+        button.btn-primary:disabled { background-color: var(--text-muted); cursor: not-allowed; }
+        
+        /* Preview & Output */
+        .preview-container {
+            margin-top: 24px;
+            text-align: center;
+            border: 1px solid var(--border);
+            padding: 16px;
+            border-radius: 8px;
+            background: var(--bg);
+        }
+        
+        canvas { max-width: 100%; height: auto; border: 1px solid var(--border); }
+        
+        .result-box {
+            margin-top: 24px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background-color: var(--bg);
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 16px;
+            overflow-x: auto;
+        }
+
+        .alert {
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 24px;
+            font-size: 16px;
+            font-weight: 500;
+            display: none;
+        }
+        .alert.error { background-color: #fee2e2; color: #991b1b; border: 1px solid #f87171; display: block; }
+        .alert.success { background-color: #d1fae5; color: #065f46; border: 1px solid #34d399; display: block; }
+
+        .hidden { display: none !important; }
+        
+        .loading-spinner {
+            width: 24px; height: 24px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <button class="nav-btn active" data-target="resizer">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5-7l-3 3.72L9 13l-3 4h14l-4-5z"/></svg>
+            Photo Resizer
+        </button>
+        <button class="nav-btn" data-target="verifier">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+            Link Verifier
+        </button>
+        <button class="nav-btn" data-target="drafter">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+            Dispute Drafter
+        </button>
+        <button class="nav-btn" data-target="safety">
+            <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+            Biometric Safety
+        </button>
+    </nav>
+
+    <main>
+        <!-- Resizer Tool -->
+        <section id="resizer" class="tool-section active">
+            <h1>Document & Photo Resizer</h1>
+            
+            <div class="form-group">
+                <label for="imgUpload">Select Image</label>
+                <input type="file" id="imgUpload" accept="image/*">
+            </div>
+            
+            <div class="form-group">
+                <label for="targetKB">Target Maximum Size (KB)</label>
+                <input type="number" id="targetKB" value="20" min="5" max="5000">
+            </div>
+
+            <div class="form-group">
+                <label for="burnName">Burn Name on Photo (Optional)</label>
+                <input type="text" id="burnName" placeholder="e.g. JOHN DOE">
+            </div>
+
+            <div class="form-group">
+                <label for="burnDate">Burn Date on Photo (Optional)</label>
+                <input type="date" id="burnDate">
+            </div>
+
+            <div id="resizerAlert" class="alert hidden"></div>
+
+            <div class="preview-container hidden" id="previewContainer">
+                <canvas id="imgCanvas"></canvas>
+            </div>
+
+            <button id="downloadBtn" class="btn-primary" style="margin-top: 24px;" disabled>
+                <span class="btn-text">Compress & Download</span>
+                <div class="loading-spinner hidden"></div>
+            </button>
+        </section>
+
+        <!-- Link Verifier Tool -->
+        <section id="verifier" class="tool-section">
+            <h1>Scam Link Verifier</h1>
+            
+            <div class="form-group">
+                <label for="urlInput">Enter Website Link</label>
+                <input type="text" id="urlInput" placeholder="https://example.com/payment...">
+            </div>
+            
+            <button id="verifyBtn" class="btn-primary">Verify Link</button>
+
+            <div id="verifierResult" class="result-box hidden"></div>
+        </section>
+
+        <!-- Dispute Drafter Tool -->
+        <section id="drafter" class="tool-section">
+            <h1>Consumer Dispute Drafter</h1>
+            
+            <div class="form-group">
+                <label for="drafterName">Complainant Name</label>
+                <input type="text" id="drafterName">
+            </div>
+            
+            <div class="form-group">
+                <label for="drafterParty">Opposite Party (Company Name)</label>
+                <input type="text" id="drafterParty">
+            </div>
+
+            <div class="form-group">
+                <label for="drafterDate">Transaction/Issue Date</label>
+                <input type="date" id="drafterDate">
+            </div>
+
+            <div class="form-group">
+                <label for="drafterAmount">Disputed Amount (₹)</label>
+                <input type="number" id="drafterAmount">
+            </div>
+
+            <div class="form-group">
+                <label for="drafterDesc">Brief Description of Issue</label>
+                <textarea id="drafterDesc" placeholder="Describe what went wrong..."></textarea>
+            </div>
+            
+            <button id="draftBtn" class="btn-primary">Generate Petition</button>
+
+            <div id="drafterResult" class="result-box hidden"></div>
+        </section>
+
+        <!-- Biometric Safety Tool -->
+        <section id="safety" class="tool-section">
+            <h1>AePS Biometric Lock Guide</h1>
+            <p style="font-size: 18px; margin-bottom: 24px; color: var(--text-muted);">
+                Protect your bank account from fingerprint-cloning scams by locking your Aadhaar biometrics.
+            </p>
+            
+            <div style="background: var(--bg); border: 1px solid var(--border); padding: 24px; border-radius: 8px;">
+                <h2 style="font-size: 20px; margin-bottom: 16px;">Steps to Lock Biometrics:</h2>
+                <ol style="font-size: 18px; line-height: 1.8; margin-left: 24px; color: var(--text-main);">
+                    <li>Download the official <strong>mAadhaar</strong> app from Google Play Store or Apple App Store.</li>
+                    <li>Register with your Aadhaar number and OTP sent to your registered mobile number.</li>
+                    <li>Navigate to the "My Aadhaar" section.</li>
+                    <li>Select "Biometrics Lock" and toggle it to <strong>ON</strong>.</li>
+                    <li>If you need to use AePS or verify a SIM card in the future, you can temporarily unlock it for 10 minutes from the app.</li>
+                </ol>
+                
+                <div style="margin-top: 32px;">
+                    <a href="https://myaadhaar.uidai.gov.in/" target="_blank" style="display: inline-block; background: var(--primary); color: #fff; padding: 16px 24px; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 18px;">
+                        Visit Official UIDAI Portal
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Navigation Logic
+        const navBtns = document.querySelectorAll('.nav-btn');
+        const sections = document.querySelectorAll('.tool-section');
+
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                navBtns.forEach(b => b.classList.remove('active'));
+                sections.forEach(s => s.classList.remove('active'));
+                
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.target).classList.add('active');
+            });
+        });
+
+        // ==========================================
+        // 1. Photo Resizer Logic
+        // ==========================================
+        const imgUpload = document.getElementById('imgUpload');
+        const targetKB = document.getElementById('targetKB');
+        const burnName = document.getElementById('burnName');
+        const burnDate = document.getElementById('burnDate');
+        const canvas = document.getElementById('imgCanvas');
+        const ctx = canvas.getContext('2d');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const previewContainer = document.getElementById('previewContainer');
+        const resizerAlert = document.getElementById('resizerAlert');
+        
+        let originalImage = null;
+        let finalFilename = 'document.jpg';
+
+        imgUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) {
+                downloadBtn.disabled = true;
+                previewContainer.classList.add('hidden');
+                return;
+            }
+
+            finalFilename = file.name.replace(/\.[^/.]+$/, "") + "_resized.jpg";
+            
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = new Image();
+                img.onload = () => {
+                    originalImage = img;
+                    renderCanvas();
+                    previewContainer.classList.remove('hidden');
+                    downloadBtn.disabled = false;
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        [burnName, burnDate].forEach(el => {
+            el.addEventListener('input', () => {
+                if (originalImage) renderCanvas();
+            });
+        });
+
+        function renderCanvas() {
+            if (!originalImage) return;
+
+            const name = burnName.value.trim().toUpperCase();
+            let dText = burnDate.value;
+            if (dText) {
+                const parts = dText.split('-');
+                if (parts.length === 3) {
+                    dText = `${parts[2]}/${parts[1]}/${parts[0]}`; // DD/MM/YYYY
+                }
+            }
+
+            // If there's text, we need a white bar at the bottom
+            const needsBar = name || dText;
+            const barRatio = 0.15; // 15% of image height
+
+            canvas.width = originalImage.width;
+            
+            if (needsBar) {
+                canvas.height = originalImage.height + (originalImage.height * barRatio);
+            } else {
+                canvas.height = originalImage.height;
+            }
+
+            // Draw original image
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(originalImage, 0, 0);
+
+            // Draw text bar if needed
+            if (needsBar) {
+                const barHeight = originalImage.height * barRatio;
+                const barY = originalImage.height;
+                
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, barY, canvas.width, barHeight);
+
+                ctx.fillStyle = '#000000';
+                ctx.textAlign = 'center';
+                
+                // Adjust font size dynamically
+                const fontSize = barHeight * 0.35;
+                ctx.font = `bold ${fontSize}px sans-serif`;
+
+                if (name && dText) {
+                    ctx.fillText(name, canvas.width / 2, barY + (barHeight * 0.45));
+                    ctx.fillText(dText, canvas.width / 2, barY + (barHeight * 0.85));
+                } else if (name) {
+                    ctx.fillText(name, canvas.width / 2, barY + (barHeight * 0.65));
+                } else if (dText) {
+                    ctx.fillText(dText, canvas.width / 2, barY + (barHeight * 0.65));
+                }
+            }
+        }
+
+        // The Compression Algorithm
+        async function compressImageToTarget(sourceCanvas, targetKB) {
+            const targetBytes = targetKB * 1024;
+            
+            const getBlob = (canvasToScale, quality) => {
+                return new Promise(resolve => {
+                    canvasToScale.toBlob(blob => resolve(blob), 'image/jpeg', quality);
+                });
+            };
+            
+            let currentCanvas = sourceCanvas;
+            let currentWidth = sourceCanvas.width;
+            let currentHeight = sourceCanvas.height;
+            
+            // Step 1: Guarantee fit at min quality by downscaling dimensions
+            let minBlob = await getBlob(currentCanvas, 0.05);
+            while (minBlob && minBlob.size > targetBytes) {
+                const scale = Math.max(0.1, Math.sqrt(targetBytes / minBlob.size) * 0.92);
+                const newWidth = Math.max(1, Math.floor(currentWidth * scale));
+                const newHeight = Math.max(1, Math.floor(currentHeight * scale));
+                
+                const tempCanvas = document.createElement('canvas');
+                tempCanvas.width = newWidth;
+                tempCanvas.height = newHeight;
+                const tCtx = tempCanvas.getContext('2d');
+                tCtx.fillStyle = '#ffffff';
+                tCtx.fillRect(0, 0, newWidth, newHeight);
+                tCtx.drawImage(currentCanvas, 0, 0, newWidth, newHeight);
+                
+                currentCanvas = tempCanvas;
+                currentWidth = newWidth;
+                currentHeight = newHeight;
+                
+                minBlob = await getBlob(currentCanvas, 0.05);
+            }
+            
+            // Step 2: Binary search for best quality
+            let low = 0.05;
+            let high = 0.98;
+            let bestBlob = minBlob;
+            
+            for (let i = 0; i < 8; i++) {
+                const mid = (low + high) / 2;
+                const testBlob = await getBlob(currentCanvas, mid);
+                
+                if (testBlob && testBlob.size <= targetBytes) {
+                    bestBlob = testBlob;
+                    low = mid; 
+                } else {
+                    high = mid; 
+                }
+            }
+            
+            return bestBlob;
+        }
+
+        downloadBtn.addEventListener('click', async () => {
+            const tkb = parseFloat(targetKB.value);
+            if (isNaN(tkb) || tkb <= 0) {
+                showAlert(resizerAlert, 'error', 'Invalid target KB.');
+                return;
+            }
+
+            const btnText = downloadBtn.querySelector('.btn-text');
+            const spinner = downloadBtn.querySelector('.loading-spinner');
+            
+            btnText.classList.add('hidden');
+            spinner.classList.remove('hidden');
+            downloadBtn.disabled = true;
+            resizerAlert.className = 'alert hidden';
+
+            try {
+                // Ensure canvas is rendered correctly
+                renderCanvas();
+                
+                const finalBlob = await compressImageToTarget(canvas, tkb);
+                
+                if (!finalBlob) throw new Error("Compression failed.");
+                
+                const sizeKB = (finalBlob.size / 1024).toFixed(2);
+                
+                const url = URL.createObjectURL(finalBlob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = finalFilename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                showAlert(resizerAlert, 'success', `Success! Image compressed to ${sizeKB} KB.`);
+            } catch (err) {
+                showAlert(resizerAlert, 'error', 'An error occurred during compression.');
+                console.error(err);
+            } finally {
+                btnText.classList.remove('hidden');
+                spinner.classList.add('hidden');
+                downloadBtn.disabled = false;
+            }
+        });
+
+        function showAlert(element, type, message) {
+            element.textContent = message;
+            element.className = `alert ${type}`;
+        }
+
+        // ==========================================
+        // 2. Link Verifier Logic
+        // ==========================================
+        document.getElementById('verifyBtn').addEventListener('click', () => {
+            const input = document.getElementById('urlInput').value.trim();
+            const resultBox = document.getElementById('verifierResult');
+            
+            if (!input) {
+                resultBox.innerHTML = '<span style="color:var(--error);">Please enter a URL.</span>';
+                resultBox.classList.remove('hidden');
+                return;
+            }
+
+            let urlStr = input;
+            if (!/^https?:\/\//i.test(urlStr)) {
+                urlStr = 'http://' + urlStr;
+            }
+
+            try {
+                const url = new URL(urlStr);
+                const hostname = url.hostname;
+                const isIp = /^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$/.test(hostname);
+                
+                let html = `<strong>Domain Analysis:</strong>\n\n`;
+                html += `Actual Domain: <strong style="color:var(--primary); font-size:18px;">${hostname}</strong>\n\n`;
+                
+                if (isIp) {
+                    html += `⚠️ <strong>WARNING:</strong> This is a direct IP address, which is highly suspicious for regular services.\n`;
+                }
+                
+                if (url.protocol !== 'https:') {
+                    html += `⚠️ <strong>WARNING:</strong> Connection is NOT secure (HTTP). Do not enter passwords or payment details.\n`;
+                } else {
+                    html += `✅ Secure Connection (HTTPS)\n`;
+                }
+
+                // Lookalike checks (basic homograph/typo detection for common Indian banks/services)
+                const targets = ['sbi', 'hdfc', 'icici', 'axis', 'pnb', 'epfo', 'incometax'];
+                let typo = false;
+                targets.forEach(t => {
+                    if (hostname.includes(t) && !hostname.endsWith('.gov.in') && !hostname.endsWith('.co.in') && !hostname.endsWith('.com')) {
+                        typo = true;
+                    }
+                });
+
+                if (typo || hostname.split('.').length > 4) {
+                    html += `⚠️ <strong>WARNING:</strong> Domain structure looks suspicious. It may be a lookalike phishing domain.\n`;
+                }
+
+                html += `\n<em>Note: This tool checks the structure locally. Always verify with the official institution if unsure.</em>`;
+                
+                resultBox.innerHTML = html;
+            } catch (e) {
+                resultBox.innerHTML = '<span style="color:var(--error);">Invalid URL format.</span>';
+            }
+            resultBox.classList.remove('hidden');
+        });
+
+        // ==========================================
+        // 3. Dispute Drafter Logic
+        // ==========================================
+        document.getElementById('draftBtn').addEventListener('click', () => {
+            const name = document.getElementById('drafterName').value.trim() || '[COMPLAINANT NAME]';
+            const party = document.getElementById('drafterParty').value.trim() || '[OPPOSITE PARTY COMPANY]';
+            const date = document.getElementById('drafterDate').value || '[DATE OF TRANSACTION]';
+            const amount = document.getElementById('drafterAmount').value || '[AMOUNT]';
+            const desc = document.getElementById('drafterDesc').value.trim() || '[DESCRIPTION OF THE ISSUE]';
+            
+            const dateObj = new Date();
+            const today = `${dateObj.getDate()}/${dateObj.getMonth()+1}/${dateObj.getFullYear()}`;
+
+            const template = `BEFORE THE DISTRICT CONSUMER DISPUTES REDRESSAL COMMISSION
+
+COMPLAINT UNDER SECTION 35 OF THE CONSUMER PROTECTION ACT, 2019
+
+IN THE MATTER OF:
+${name}
+... COMPLAINANT
+
+VERSUS
+
+${party}
+... OPPOSITE PARTY
+
+RESPECTFULLY SHOWETH:
+1. That the Complainant is a consumer as defined under Section 2(7) of the Consumer Protection Act, 2019.
+2. That on ${date}, the Complainant availed the services/purchased goods from the Opposite Party involving a transaction amount of ₹${amount}.
+3. That the Opposite Party is guilty of deficiency in service and unfair trade practice, specifically:
+   ${desc}
+4. That due to the aforesaid acts of the Opposite Party, the Complainant has suffered mental agony, harassment, and financial loss.
+5. That the cause of action arose on ${date} and the complaint is within the limitation period.
+
+PRAYER:
+In view of the above, it is respectfully prayed that this Hon'ble Commission may be pleased to:
+a) Direct the Opposite Party to refund/compensate the amount of ₹${amount}.
+b) Award compensation for mental agony and harassment.
+c) Award cost of litigation.
+d) Pass any other order deemed fit in the interest of justice.
+
+Place: 
+Date: ${today}                                           (Signature of Complainant)`;
+
+            const resultBox = document.getElementById('drafterResult');
+            resultBox.textContent = template;
+            resultBox.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>

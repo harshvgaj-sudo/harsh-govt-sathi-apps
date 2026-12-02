@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sarkar Saathi | Ek Jagah, Sab Sarkari Kaam</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Material Icons for easy visuals -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body class="theme-light font-normal">
+  
+  <div class="stripe"></div>
+  
+  <!-- Accessibility Toolbar -->
+  <div class="a11y-toolbar">
+    <div class="container toolbar-content">
+      <div class="toolbar-brand">
+        <strong>Sarkar Saathi</strong>
+      </div>
+      <div class="toolbar-actions">
+        <button class="a11y-btn" id="btn-text-decrease" aria-label="Decrease text size">A-</button>
+        <button class="a11y-btn" id="btn-text-normal" aria-label="Normal text size">A</button>
+        <button class="a11y-btn" id="btn-text-increase" aria-label="Increase text size">A+</button>
+        <span class="divider"></span>
+        <button class="a11y-btn" id="btn-theme-toggle" aria-label="Toggle High Contrast">
+          <span class="material-icons-round">contrast</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="container hero-content">
+      <h1>Ek Jagah, Sab Sarkari Kaam</h1>
+      <p>Search or speak what you need, and reach the right government portal instantly.</p>
+      
+      <!-- Smart Search Bar -->
+      <div class="search-container">
+        <span class="material-icons-round search-icon">search</span>
+        <input type="text" id="searchInput" placeholder="e.g., 'Pension', 'Aadhaar', 'Tax'..." aria-label="Search government services">
+        <button id="voiceBtn" class="voice-btn" aria-label="Search by Voice">
+          <span class="material-icons-round">mic</span>
+        </button>
+      </div>
+      <div id="voiceStatus" class="voice-status"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <!-- DigiLocker Connect Demo -->
+    <section class="digilocker-section">
+      <div class="digilocker-card" id="btn-digilocker">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/1d/DigiLocker_logo.svg" alt="DigiLocker Logo" class="dl-logo">
+        <div class="dl-text">
+          <h2>Connect via DigiLocker</h2>
+          <p>Securely link your official documents with one tap.</p>
+        </div>
+        <span class="material-icons-round dl-arrow">arrow_forward</span>
+      </div>
+    </section>
+
+    <!-- Services Grid -->
+    <div id="servicesContainer">
+      <!-- Start Here -->
+      <section class="service-group" data-group="start">
+        <h3 class="group-title">Start Here</h3>
+        <ul class="service-list">
+          <li class="service-item" data-tags="national portal india mygov pm digital">
+            <a href="https://www.india.gov.in" target="_blank" rel="noopener">
+              <span class="material-icons-round icon-saffron">public</span>
+              <span class="service-name">National Portal of India</span>
+              <span class="material-icons-round external-icon">open_in_new</span>
+            </a>
+          </li>
+          <li class="service-item" data-tags="mygov feedback participate">
+            <a href="https://www.mygov.in" target="_blank" rel="noopener">
+              <span class="material-icons-round icon-saffron">people</span>
+              <span class="service-name">MyGov</span>
+              <span class="material-icons-round external-icon">open_in_new</span>
+            </a>
+          </li>
+          <li class="service-item" data-tags="pm prime minister pmo">
+            <a href="https://www.pmindia.gov.in" target="_blank" rel="noopener">
+              <span class="material-icons-round icon-saffron">account_balance</span>
+              <span class="service-name">PM India</span>
+              <span class="material-icons-round external-icon">open_in_new</span>
+            </a>
+          </li>
+          <li class="service-item" data-tags="digital india tech">
+            <a href="https://www.digitalindia.gov.in" target="_blank" rel="noopener">
+              <span class="material-icons-round icon-saffron">memory</span>
+              <span class="service-name">Digital India</span>
+              <span class="material-icons-round external-icon">open_in_new</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Identity & Documents -->
+      <section class="service-group" data-group="identity">
+        <h3 class="group-title">Identity &amp; Documents</h3>
+        <ul class="service-list">
+          <li class="service-item" data-tags="aadhaar uidai identity card update address">
+            <a href="https://uidai.gov.in" target="_blank" rel="noopener">
+              <span class="material-icons-round icon-navy">fingerprint</span>
+              <span class="service-name">Aadhaar (UIDAI)</span>
+              <span class="material-icons-round external-icon">open_in_new</span>
+            </a>
+          </li>
+          <li class="service-item" data-tags="digilocker documents digital locker">
+            <a href="https://www.digilocker.gov.in" target="_blank" rel="noopener">
+              <span class="material-icons-round icon-navy">cloud_done</span>
+              <span class="service-name">DigiLocker</span>
+              <span class="material-icons-round external-icon">open_in_new</span>
+            </a>
+          </li>
+          <li class="service-item" data-tags="passport seva travel visa">
+            <a href="https://www.passportindia.gov.in" target="_blank" rel="noopener">
+              <span class="material-icons-round icon-navy">flight_takeoff</span>
+              <span class="service-name">Passport Seva</span>
+              <span class="material-icons-round external-icon">open_in_new</span>
+            </a>
+          </li>
+          <li class="service-item" data-tags="election commission voter id vote eci">
+            <a href="https://www.eci.gov.in" target="_blank" rel="noopener">
+              <span class="material-icons-round icon-navy">how_to_vote</span>
+              <span class="service-name">Voter ID / Election Comm.</span>
+              <span class="material-icons-round external-icon">open_in_new</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Tax & Finance -->
+      <section class="service-group" data-group="finance">
+        <h3 class="group-title">Tax &amp; Finance</h3>
+        <ul class="service-list">
+          <li class="service-item" data-tags="income tax efiling e-filing itr returns pan">
+            <a href="https://www.incometax.gov.in" target="_blank" rel="noopener">
+              <span class="material-icons-round icon-green">receipt_long</span>
+              <span class="service-name">Income Tax e-Filing</span>
+              <span class="material-icons-round external-icon">open_in_new</span>
+            </a>
+          </li>
+          <li class="service-item" data-tags="gst portal goods services tax">
+            <a href="https://www.gst.gov.in" target="_blank" rel="noopener">
+              <span class="material-icons-round icon-green">account_balance_wallet</span>
+              <span class="service-name">GST Portal</span>
+              <span class="material-icons-round external-icon">open_in_new</span>
+            </a>
+          </li>
+          <li class="service-item" data-tags="rbi reserve bank india banking">
+            <a href="https://www.rbi.org.in" target="_blank" rel="noopener">
+              <span class="material-icons-round icon-green">currency_rupee</span>
+              <span class="service-name">Reserve Bank of India</span>
+              <span class="material-icons-round external-icon">open_in_new</span>
+            </a>
+          </li>
+          <li class="service-item" data-tags="ministry of finance">
+            <a href="https://www.india.gov.in/topics/finance" target="_blank" rel="noopener">
+              <span class="material-icons-round icon-green">trending_up</span>
+              <span class="service-name">Ministry of Finance</span>
+              <span class="material-icons-round external-icon">open_in_new</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Everyday Services -->
+      <section class="service-group" data-group="everyday">
+        <h3 class="group-title">Everyday Services</h3>
+        <ul class="service-list">
+          <li class="service-item" data-tags="irctc train booking railway ticket">
+            <a href="https://www.irctc.co.in" target="_blank" rel="noopener">
+              <span class="material-icons-round icon-orange">train</span>
+              <span class="service-name">IRCTC Train Booking</span>
+              <span class="material-icons-round external-icon">open_in_new</span>
+            </a>
+          </li>
+          <li class="service-item" data-tags="rti online right to information">
+            <a href="https://rtionline.gov.in" target="_blank" rel="noopener">
+              <span class="material-icons-round icon-orange">find_in_page</span>
+              <span class="service-name">RTI Online</span>
+              <span class="material-icons-round external-icon">open_in_new</span>
+            </a>
+          </li>
+          <li class="service-item" data-tags="public grievances cpgrams complaint pension">
+            <a href="https://pgportal.gov.in" target="_blank" rel="noopener">
+              <span class="material-icons-round icon-orange">forum</span>
+              <span class="service-name">Public Grievances (CPGRAMS)</span>
+              <span class="material-icons-round external-icon">open_in_new</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Government & Law -->
+      <section class="service-group" data-group="law">
+        <h3 class="group-title">Government &amp; Law</h3>
+        <ul class="service-list">
+          <li class="service-item" data-tags="parliament sansad">
+            <a href="https://sansad.in" target="_blank" rel="noopener">
+              <span class="material-icons-round icon-gray">gavel</span>
+              <span class="service-name">Parliament of India</span>
+              <span class="material-icons-round external-icon">open_in_new</span>
+            </a>
+          </li>
+          <li class="service-item" data-tags="supreme court law justice sci">
+            <a href="https://www.sci.gov.in" target="_blank" rel="noopener">
+              <span class="material-icons-round icon-gray">balance</span>
+              <span class="service-name">Supreme Court of India</span>
+              <span class="material-icons-round external-icon">open_in_new</span>
+            </a>
+          </li>
+          <li class="service-item" data-tags="state governments states directory">
+            <a href="https://www.india.gov.in/my-government/state-governments" target="_blank" rel="noopener">
+              <span class="material-icons-round icon-gray">map</span>
+              <span class="service-name">State Governments</span>
+              <span class="material-icons-round external-icon">open_in_new</span>
+            </a>
+          </li>
+          <li class="service-item" data-tags="india code laws acts rules">
+            <a href="https://www.indiacode.nic.in" target="_blank" rel="noopener">
+              <span class="material-icons-round icon-gray">menu_book</span>
+              <span class="service-name">India Code (Laws)</span>
+              <span class="material-icons-round external-icon">open_in_new</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- No Results Placeholder -->
+    <div id="noResults" class="no-results" style="display:none;">
+      <span class="material-icons-round">search_off</span>
+      <h3>No services found</h3>
+      <p>Try searching for something else, like "Pension" or "Aadhaar".</p>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="container text-center">
+      <p>Sarkar Saathi — An Unofficial Directory of publicly available government websites, for quick navigation only.</p>
+    </div>
+  </footer>
+
+  <!-- Simulated DigiLocker Modal -->
+  <div id="dlModal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" id="btn-close-modal" aria-label="Close modal">
+        <span class="material-icons-round">close</span>
+      </button>
+      
+      <!-- Step 1: Login -->
+      <div id="dl-step-1" class="dl-step active">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/1d/DigiLocker_logo.svg" alt="DigiLocker" class="dl-logo-large">
+        <h3>Sign In to DigiLocker</h3>
+        <p>Enter your Mobile / Aadhaar number</p>
+        <input type="text" class="dl-input" placeholder="Aadhaar / Mobile Number">
+        <button class="dl-btn-primary" id="btn-dl-login">Next</button>
+      </div>
+
+      <!-- Step 2: OTP -->
+      <div id="dl-step-2" class="dl-step">
+        <h3>Verify OTP</h3>
+        <p>Enter the 6-digit OTP sent to your registered mobile number.</p>
+        <input type="text" class="dl-input text-center" placeholder="• • • • • •" maxlength="6">
+        <button class="dl-btn-primary" id="btn-dl-otp">Submit</button>
+      </div>
+
+      <!-- Step 3: Consent -->
+      <div id="dl-step-3" class="dl-step text-left">
+        <h3>Provide Consent</h3>
+        <p class="consent-text"><strong>Sarkar Saathi</strong> is requesting access to the following documents from your DigiLocker:</p>
+        <ul class="consent-list">
+          <li><span class="material-icons-round">check_circle</span> Aadhaar Card</li>
+          <li><span class="material-icons-round">check_circle</span> PAN Verification Record</li>
+          <li><span class="material-icons-round">check_circle</span> Pension Certificate</li>
+        </ul>
+        <div class="consent-checkbox-wrapper">
+          <input type="checkbox" id="consent-check" checked>
+          <label for="consent-check">I provide my consent to share these documents for easy access.</label>
+        </div>
+        <div class="dl-actions">
+          <button class="dl-btn-secondary" id="btn-dl-deny">Deny</button>
+          <button class="dl-btn-primary" id="btn-dl-allow">Allow</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Success Dashboard -->
+      <div id="dl-step-4" class="dl-step">
+        <span class="material-icons-round success-icon">verified</span>
+        <h3>Documents Connected</h3>
+        <p>You can now access your official documents easily.</p>
+        
+        <div class="doc-cards">
+          <div class="doc-card">
+            <span class="material-icons-round">badge</span>
+            <div>Aadhaar Card</div>
+          </div>
+          <div class="doc-card">
+            <span class="material-icons-round">credit_card</span>
+            <div>PAN Record</div>
+          </div>
+        </div>
+        <button class="dl-btn-primary mt-4" id="btn-dl-finish">Done</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Universal Service Integration Modal -->
+  <div id="serviceModal" class="modal-overlay">
+    <div class="modal-content text-center">
+      <button class="modal-close" id="btn-close-service" aria-label="Close modal">
+        <span class="material-icons-round">close</span>
+      </button>
+      
+      <!-- Loading State -->
+      <div id="srv-loading" class="srv-step active">
+        <span class="material-icons-round sync-icon" style="font-size: 64px; color: var(--navy); animation: spin 2s linear infinite;">sync</span>
+        <h3 class="mt-4" id="srv-title-loading">Connecting...</h3>
+        <p>Securely fetching your personalized data through Sarkar Saathi.</p>
+      </div>
+
+      <!-- Result State -->
+      <div id="srv-result" class="srv-step text-left" style="display:none;">
+        <div style="display:flex; align-items:center; gap: 1rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--border-color); padding-bottom: 1rem;">
+          <span class="material-icons-round" id="srv-icon" style="font-size: 48px; color: var(--green);">verified_user</span>
+          <div>
+            <h3 id="srv-title-result" style="margin:0;">Service Data</h3>
+            <span style="color: var(--green); font-weight:600; font-size: 14px;">Status: Active & Verified</span>
+          </div>
+        </div>
+        
+        <div style="background: var(--bg-card-hover); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem;">
+          <p style="margin-top:0;"><strong>Name:</strong> <span id="srv-user-name">Suresh Kumar</span></p>
+          <p><strong>Last Updated:</strong> Today</p>
+          <p style="margin-bottom:0;"><strong>Record ID:</strong> <span style="font-family: monospace; background: #e2e8f0; padding: 2px 6px; border-radius: 4px; color: #333;">IND-992-841</span></p>
+        </div>
+        
+        <button class="dl-btn-primary" id="btn-srv-action">View Full Document</button>
+      </div>
+
+    </div>
+  </div>
+
+  <style>
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+  </style>
+
+  <script src="app.js"></script>
+</body>
+</html>

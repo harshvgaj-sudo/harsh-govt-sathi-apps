@@ -1,0 +1,153 @@
+{
+  "jurisdiction": "Government of Maharashtra (महाराष्ट्र शासन)",
+  "document_types": [
+    "शासन निर्णय (Government Resolution - GR)",
+    "परिपत्रक (Circular)",
+    "अधिसूचना (Notification)",
+    "शासन शुद्धिपत्रक (Corrigendum)",
+    "सरकारी पत्र / आदेश (Official Letter / Order)"
+  ],
+  "grammar_sections": {
+    "section_1_header": {
+      "name": "Header & Authority (शीर्षक व विभाग)",
+      "patterns": [
+        "महाराष्ट्र शासन",
+        "शासन निर्णय क्रमांक[:ः]?",
+        "परिपत्रक क्रमांक[:ः]?",
+        "मंत्रालय[,\\s]+मुंबई[\\s\\d-]*"
+      ],
+      "departments_list": [
+        "सामान्य प्रशासन विभाग",
+        "गृह विभाग",
+        "वित्त विभाग",
+        "महसूल व वन विभाग",
+        "शालेय शिक्षण व क्रीडा विभाग",
+        "उच्च व तंत्रशिक्षण विभाग",
+        "सार्वजनिक आरोग्य विभाग",
+        "वैद्यकीय शिक्षण व औषधी द्रव्ये विभाग",
+        "कृषी, पशुसंवर्धन, दुग्धव्यवसाय विकास व मत्स्यव्यवसाय विभाग",
+        "ग्रामविकास विभाग",
+        "नगर विकास विभाग",
+        "सार्वजनिक बांधकाम विभाग",
+        "जलसंपदा विभाग",
+        "उद्योग, ऊर्जा व कामगार विभाग",
+        "सामाजिक न्याय व विशेष सहाय्य विभाग",
+        "आदिवासी विकास विभाग",
+        "महिला व बालविकास विभाग",
+        "अन्न, नागरी पुरवठा व ग्राहक संरक्षण विभाग",
+        "कौशल्य विकास, रोजगार व उद्योजकता विभाग",
+        "विधि व न्याय विभाग"
+      ],
+      "word_formatting": {
+        "alignment": "CENTER",
+        "font_size_pt": 14,
+        "is_bold": true,
+        "space_after_pt": 6
+      }
+    },
+    "section_2_metadata": {
+      "name": "Resolution Number & Date (क्रमांक व तारीख)",
+      "patterns": [
+        "शासन निर्णय क्रमांक[:ः]\\s*([\\w\\-\\.\\/\\u0900-\\u097F]+)",
+        "दिनांक[:ः]?\\s*([०-९0-9]{1,2}[\\s\\/\\.\\-]+[\\u0900-\\u097F]+[\\s\\/\\.\\-]+[०-९0-9]{4})"
+      ],
+      "word_formatting": {
+        "alignment": "RIGHT",
+        "font_size_pt": 11,
+        "is_bold": true,
+        "space_after_pt": 12
+      }
+    },
+    "section_3_subject": {
+      "name": "Subject (विषय)",
+      "trigger_patterns": [
+        "^विषय[:ः\\-–—]",
+        "^विषय"
+      ],
+      "word_formatting": {
+        "alignment": "JUSTIFY",
+        "font_size_pt": 11,
+        "is_bold": true,
+        "hanging_indent_dxa": 720,
+        "space_after_pt": 8
+      }
+    },
+    "section_4_references": {
+      "name": "References (वाचा / संदर्भ)",
+      "trigger_patterns": [
+        "^वाचा[:ः\\-–—]?",
+        "^संदर्भ[:ः\\-–—]?",
+        "^वाचा व संदर्भ[:ः]?"
+      ],
+      "item_patterns": [
+        "^[०-९0-9]+[\\.\\)]\\s*",
+        "^[१-९]\\.\\s*"
+      ],
+      "word_formatting": {
+        "alignment": "LEFT",
+        "font_size_pt": 10.5,
+        "is_bold": false,
+        "hanging_indent_dxa": 720,
+        "space_after_pt": 4
+      }
+    },
+    "section_5_preamble": {
+      "name": "Preamble & Background (प्रस्तावना)",
+      "trigger_patterns": [
+        "^प्रस्तावना[:ः\\-–—]?",
+        "^पार्श्वभूमी[:ः\\-–—]?"
+      ],
+      "word_formatting": {
+        "alignment": "JUSTIFY",
+        "font_size_pt": 11,
+        "line_spacing": 1.15,
+        "first_line_indent_dxa": 720,
+        "space_after_pt": 8
+      }
+    },
+    "section_6_decision_clauses": {
+      "name": "Order / Decision Clauses (शासन निर्णय)",
+      "trigger_patterns": [
+        "^शासन निर्णय[:ः\\-–—]?",
+        "^आदेश[:ः\\-–—]?"
+      ],
+      "clause_numbering_regex": "^([०-९0-9]+)[\\.\\)]\\s+(.*)",
+      "word_formatting": {
+        "alignment": "JUSTIFY",
+        "font_size_pt": 11,
+        "hanging_indent_dxa": 540,
+        "space_after_pt": 6
+      }
+    },
+    "section_7_signoff": {
+      "name": "Official Sign-off & Authority (स्वाक्षरी व पदनाम)",
+      "trigger_patterns": [
+        "महाराष्ट्राच्या राज्यपाल यांच्या आदेशानुसार व नावाने",
+        "आपला नम्र",
+        "डिजिटल स्वाक्षरी",
+        "सह सचिव",
+        "उप सचिव",
+        "अवर सचिव",
+        "कक्ष अधिकारी"
+      ],
+      "word_formatting": {
+        "alignment": "RIGHT",
+        "font_size_pt": 11,
+        "is_bold": true,
+        "space_before_pt": 18
+      }
+    },
+    "section_8_cc": {
+      "name": "Distribution List (प्रत माहितीस्तव)",
+      "trigger_patterns": [
+        "^प्रत[:ः]?",
+        "^प्रत माहितीस्तव व आवश्यक कार्यवाहीसाठी[:ः]?"
+      ],
+      "word_formatting": {
+        "alignment": "LEFT",
+        "font_size_pt": 9.5,
+        "space_after_pt": 3
+      }
+    }
+  }
+}
